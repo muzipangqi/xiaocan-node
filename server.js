@@ -50,7 +50,7 @@ async function proxyRequest(req, res) {
       params: query,
       data: body,
       timeout: 30000,
-      httpsAgent: httpsAgent // 使用自定义的https代理
+      // httpsAgent: httpsAgent // 使用自定义的https代理
       // 或者使用更简单的配置：
       // rejectUnauthorized: false // 直接禁用证书验证
     };
@@ -68,7 +68,6 @@ async function proxyRequest(req, res) {
     console.log(`请求成功: ${response.status}`);
   } catch (error) {
     console.error("代理请求失败:", error.message);
-
     if (error.response) {
       // 目标服务器返回了错误响应
       res
